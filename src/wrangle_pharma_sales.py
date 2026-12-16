@@ -1,3 +1,45 @@
+############################################################
+# Script Name: wrangle_pharma_sales.py
+#
+# Objective:
+# Automate the wrangling of specialty pharmacy sales data into
+# PostgreSQL. Read settings from a config file, read three CSV
+# extracts (ERP orders, field sales adjustments, drug pricing
+# master), remove duplicates, quarantine invalid rows, apply
+# field overrides and pricing rules, calculate revenue and
+# revenue tier, build a territory summary, and load three tables
+# idempotently: wrangled_specialty_sales,
+# quarantine_rejected_orders and territory_performance_summary.
+#
+# Created by : Vijayalakshmi R
+# Created Date: 16/12/26
+#
+# Modified by:
+# Modified date:
+#
+# Comments:
+#
+#
+############################################################
+# Pseudocode:
+# START
+#
+# Step 1:  Import the required Python libraries.
+# Step 2:  Read the settings from config/settings.ini.
+# Step 3:  Set up logging to the console and a log file.
+# Step 4:  Create the PostgreSQL engine and connect to it.
+# Step 5:  Run the SQL file to create the three tables.
+# Step 6:  Read the three CSV files.
+# Step 7:  Remove duplicates and move bad rows to quarantine.
+# Step 8:  Add prices and overrides, then calculate revenue
+#          and revenue tier.
+# Step 9:  Build the territory summary and save all three
+#          tables to the database.
+# Step 10: Close the database connection and log the
+#          completion time.
+#
+# END
+
 """Multi-source wrangling pipeline for specialty pharmacy sales.
 
 Reads three CSV extracts, quarantines bad rows, applies field overrides and
